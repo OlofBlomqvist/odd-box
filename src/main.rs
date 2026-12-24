@@ -564,6 +564,7 @@ fn inject_local_stop_routes(
     const STOP_ROUTE_NAME: &str = "odd-box-stop-hook";
 
     let stop_route = || cruma::cruma_proxy_lib::types::HttpRoute {
+        runtime: Default::default(),
         name: STOP_ROUTE_NAME.to_string(),
         priority: 10_000,
         filter: cruma::cruma_proxy_lib::types::HttpMatch::HostAndPath {
