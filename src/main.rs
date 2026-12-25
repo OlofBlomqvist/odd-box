@@ -417,7 +417,6 @@ fn register_oddbox_resolver(runtime: &Arc<ApplicationRuntime>) {
         runtime.process_host.orchestrator().clone(),
     ));
     let runtime_for_resolver = runtime.clone();
-    let source_listeners = runtime.source_listeners.clone();
 
     let resolver: DynamicBackendResolver = Arc::new(move |ctx| {
         let process_host = process_host.clone();
@@ -548,12 +547,12 @@ fn register_oddbox_resolver(runtime: &Arc<ApplicationRuntime>) {
         })
     });
 
-    runtime.register_proxy_config_mutator(Arc::new(move |cfg| {
+    runtime.register_proxy_config_mutator(Arc::new(move |cfg, listeners| {
         cfg.dynamic_backend_resolvers.insert(
             DynamicBackendId::from("odd-box"),
             RegisteredResolver::new(resolver.clone()),
         );
-        inject_local_stop_routes(cfg, &source_listeners.load());
+        inject_local_stop_routes(cfg, listeners);
     }));
 }
 
